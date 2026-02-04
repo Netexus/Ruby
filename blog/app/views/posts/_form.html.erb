@@ -1,0 +1,36 @@
+<%= form_with(model: post, local: true) do |f| %>
+  <% if post.errors.any? %>
+    <div style="background: #fee2e2; border: 1px solid #ef4444; padding: 15px; border-radius: 8px; margin-bottom: 20px; color: #b91c1c;">
+      <h2 style="font-size: 1rem; margin-top: 0;"><%= pluralize(post.errors.count, "error") %> prohibited this post from being saved:</h2>
+      <ul style="margin: 0; padding-left: 20px;">
+        <% post.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label :title, "Post Title", class: "form-label" %>
+    <%= f.text_field :title, placeholder: "e.g. My amazing journey", class: "form-input" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :author, "Your Name", class: "form-label" %>
+    <%= f.text_field :author, placeholder: "e.g. John Doe", class: "form-input" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :category_id, "Category", class: "form-label" %>
+    <%= f.collection_select :category_id, Category.all, :id, :name, { prompt: "Select a category" }, { class: "form-input", style: "appearance: none; background: white;" } %>
+  </div>
+
+  <div class="form-group" style="margin-bottom: 30px;">
+    <%= f.label :body, "Content", class: "form-label" %>
+    <%= f.text_area :body, rows: 10, placeholder: "What's on your mind today?", class: "form-input", style: "line-height: 1.5;" %>
+  </div>
+
+  <div>
+    <%= f.submit yield(:button_text), class: "btn-submit" %>
+  </div>
+<% end %>

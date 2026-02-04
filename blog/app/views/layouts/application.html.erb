@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Blog" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <% flash.each do |type, msg| %>
+      <div class="blog-wrapper" style="margin-top: 20px; margin-bottom: 0; padding-top: 0; padding-bottom: 0;">
+        <div style="background: <%= type == 'notice' ? '#dcfce7' : '#fee2e2' %>; border: 1px solid <%= type == 'notice' ? '#22c55e' : '#ef4444' %>; color: <%= type == 'notice' ? '#166534' : '#b91c1c' %>; padding: 15px; border-radius: 8px;">
+          <%= msg %>
+        </div>
+      </div>
+    <% end %>
+
+    <%= yield %>
+  </body>
+</html>

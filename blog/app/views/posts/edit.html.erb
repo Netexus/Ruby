@@ -1,0 +1,14 @@
+<div class="blog-wrapper">
+  <div class="nav-bar">
+    <%= link_to '← Cancel and return', post_path(@post), class: 'nav-link' %>
+  </div>
+
+  <div class="header-section">
+    <h1>Edit Post</h1>
+  </div>
+
+  <div class="post-card" style="cursor: default;">
+    <% content_for :button_text, "Update Post" %>
+    <%= render 'form', post: @post %>
+  </div>
+</div>

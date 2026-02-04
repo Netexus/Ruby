@@ -1,0 +1,33 @@
+<div class="blog-wrapper">
+  <div class="nav-bar">
+    <%= link_to '← All Categories', categories_path, class: 'nav-link' %>
+  </div>
+
+  <div class="header-section">
+    <h1>Category: <%= @category.name %></h1>
+    <span class="post-count" style="font-size: 1.2rem;"><%= @posts.count %> Posts</span>
+  </div>
+
+  <% if @posts.any? %>
+    <% @posts.each do |post| %>
+      <div class="post-card">
+        <h2 class="post-title"><%= post.title %></h2>
+        <div class="post-info">
+          <span>📅 <%= post.created_at.strftime("%b %d, %Y") %></span>
+          <span>👤 <%= post.author %></span>
+        </div>
+        <div class="post-body">
+          <%= post.body %>
+        </div>
+        <div style="margin-top: 20px;">
+          <%= link_to 'Read more →', post_path(post), style: "color: var(--primary-color); font-weight: bold; text-decoration: none;" %>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="empty-msg">
+      <h3>No posts in this category</h3>
+      <p>It seems this section is still waiting for its first story.</p>
+    </div>
+  <% end %>
+</div>

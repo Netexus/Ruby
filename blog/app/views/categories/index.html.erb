@@ -1,0 +1,28 @@
+<div class="blog-wrapper">
+  <div class="nav-bar">
+    <a href="/posts" class="nav-link">Posts</a>
+    <a href="/categories" class="nav-link active">Categories</a>
+    <a href="/comments" class="nav-link">Comments</a>
+  </div>
+
+  <div class="header-section">
+    <h1>Categories</h1>
+  </div>
+
+  <div class="category-grid">
+    <% if @categories && @categories.any? %>
+      <% @categories.each do |category| %>
+        <%= link_to category_path(category), class: 'category-card' do %>
+          <span class="category-icon">📁</span>
+          <span class="category-name"><%= category.name %></span>
+          <span class="post-count"><%= (category.posts.count rescue 0) %> Posts</span>
+        <% end %>
+      <% end %>
+
+    <% else %>
+      <div style="grid-column: 1/-1;" class="empty-msg">
+        No categories created yet.
+      </div>
+    <% end %>
+  </div>
+</div>

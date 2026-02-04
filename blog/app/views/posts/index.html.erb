@@ -1,0 +1,40 @@
+<div class="blog-wrapper">
+  <div class="nav-bar">
+    <a href="/posts" class="nav-link active">Posts</a>
+    <a href="/categories" class="nav-link">Categories</a>
+    <a href="/comments" class="nav-link">Comments</a>
+  </div>
+
+  <div class="header-section">
+    <h1>Blog</h1>
+    <%= link_to 'New Post', new_post_path, class: 'btn-create' %>
+  </div>
+
+  <% if @posts && @posts.any? %>
+    <% @posts.each do |post| %>
+      <div class="post-card">
+        <h2 class="post-title"><%= post.title %></h2>
+        <div class="post-info">
+          <span>📅 <%= (post.created_at.strftime("%b %d, %Y") rescue "Pending date") %></span>
+          <span>👤 <%= (post.author rescue "Admin") %></span>
+          <% if post.category %>
+            <span>📁 <%= link_to post.category.name, category_path(post.category), class: 'nav-link', style: 'margin:0; font-size: inherit;' %></span>
+          <% end %>
+        </div>
+        <div class="post-body">
+          <%= post.body %>
+        </div>
+        <div style="margin-top: 20px;">
+          <%= link_to 'Read more →', post_path(post), style: "color: var(--primary-color); font-weight: bold; text-decoration: none;" %>
+        </div>
+      </div>
+    <% end %>
+
+  <% else %>
+    <div class="empty-msg">
+      <h3>No posts yet</h3>
+      <p>Create your first post to see it here with this new design.</p>
+    </div>
+  <% end %>
+
+</div>
